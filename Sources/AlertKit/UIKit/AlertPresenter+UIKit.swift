@@ -12,8 +12,14 @@ extension AlertKitAPI {
 
 enum AlertPresenter {
     
+    static var windows: [UIWindow] {
+        UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows)
+    }
+    
     static var keyWindow: UIWindow? {
-        UIApplication.shared.windows.filter({ $0.isKeyWindow }).first
+        windows.first(where: \.isKeyWindow)
     }
     
     static func present(title: String?, subtitle: String?, icon: AlertIcon?, style: AlertViewStyle, haptic: AlertHaptic?) {
@@ -33,30 +39,13 @@ enum AlertPresenter {
     }
     
     static func dismissAll(completion: (() -> Void)?) {
-        
-        var alertViews: [AlertViewInternalDismissProtocol] = []
-        
-        for window in UIApplication.shared.windows {
-            for view in window.subviews {
-                if let view = view as? AlertViewInternalDismissProtocol {
-                    alertViews.append(view)
-                }
-            }
-        }
-        
-        if alertViews.isEmpty {
+        let alertViews = windows.flatMap(\.subviews).compactMap { $0 as? AlertViewInternalDismissProtocol }
+        guard let first = alertViews.first else {
             completion?()
-        } else {
-            for (index, view) in alertViews.enumerated() {
-                if index == .zero {
-                    view.dismiss(customCompletion: {
-                        completion?()
-                    })
-                } else {
-                    view.dismiss(customCompletion: nil)
-                }
-            }
+            return
         }
+        first.dismiss(customCompletion: completion)
+        alertViews.dropFirst().forEach { $0.dismiss(customCompletion: nil) }
     }
 }
 

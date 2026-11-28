@@ -8,7 +8,10 @@ extension AlertIcon {
         switch self {
         case .done: return AlertIconDoneView(lineThick: lineThick)
         case .error: return AlertIconErrorView(lineThick: lineThick)
-        case .heart: return AlertIconHeartView()
+        case .heart:
+            let imageView = UIImageView(image: UIImage(systemName: "heart.fill"))
+            imageView.contentMode = .scaleAspectFit
+            return imageView
         case .spinnerSmall: return AlertSpinnerView(style: .medium)
         case .spinnerLarge: return AlertSpinnerView(style: .large)
         case .custom(let image):

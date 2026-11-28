@@ -3,13 +3,12 @@
 import UIKit
 import SwiftUI
 
-@available(iOS 13, visionOS 1, *)
 public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternalDismissProtocol {
     
-    open var dismissByTap: Bool = true
-    open var dismissInTime: Bool = true
-    open var duration: TimeInterval = 1.5
-    open var haptic: AlertHaptic? = nil
+    public var dismissByTap: Bool = true
+    public var dismissInTime: Bool = true
+    public var duration: TimeInterval = 1.5
+    public var haptic: AlertHaptic? = nil
     
     public let titleLabel: UILabel?
     public let subtitleLabel: UILabel?
@@ -26,11 +25,8 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
         #endif
     }
     
-    fileprivate weak var viewForPresent: UIView?
-    fileprivate var presentDismissDuration: TimeInterval = 0.2
-    fileprivate var presentDismissScale: CGFloat = 0.8
-    
-    fileprivate var completion: (()->Void)? = nil
+    private weak var viewForPresent: UIView?
+    private var completion: (()->Void)? = nil
     
     private lazy var backgroundView: UIView = {
         #if os(visionOS)
@@ -128,65 +124,34 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
         fatalError("init(coder:) has not been implemented")
     }
     
-    open func present(on view: UIView, completion: (()->Void)? = nil) {
+    public func present(on view: UIView, completion: (()->Void)? = nil) {
         self.viewForPresent = view
         self.completion = completion
-        viewForPresent?.addSubview(self)
-        guard let viewForPresent = viewForPresent else { return }
+        view.addSubview(self)
         
-        alpha = 0
         sizeToFit()
-        center.x = viewForPresent.frame.midX
+        center.x = view.frame.midX
         #if os(visionOS)
-        frame.origin.y = viewForPresent.safeAreaInsets.top + 24
+        frame.origin.y = view.safeAreaInsets.top + 24
         #elseif os(iOS)
-        frame.origin.y = viewForPresent.frame.height - viewForPresent.safeAreaInsets.bottom - frame.height - 64
+        frame.origin.y = view.frame.height - view.safeAreaInsets.bottom - frame.height - 64
         #endif
         
-        transform = transform.scaledBy(x: self.presentDismissScale, y: self.presentDismissScale)
-        
         if dismissByTap {
-            let tapGesterRecognizer = UITapGestureRecognizer(target: self, action: #selector(dismiss))
-            addGestureRecognizer(tapGesterRecognizer)
+            addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(dismiss as () -> Void)))
         }
         
-        // Present
-        
-        haptic?.impact()
-        
-        UIView.animate(withDuration: presentDismissDuration, animations: {
-            self.alpha = 1
-            self.transform = CGAffineTransform.identity
-        }, completion: { [weak self] finished in
-            guard let self = self else { return }
-            
-            if let iconView = self.iconView as? AlertIconAnimatable {
-                iconView.animate()
-            }
-            
-            if self.dismissInTime {
-                DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + self.duration) {
-                    // If dismiss manually no need call original completion.
-                    if self.alpha != 0 {
-                        self.dismiss()
-                    }
-                }
-            }
-        })
+        AlertViewAnimator.present(self, iconView: iconView, haptic: haptic, dismissAfter: dismissInTime ? duration : nil) { [weak self] in
+            self?.dismiss()
+        }
     }
     
-    @objc open func dismiss() {
-        self.dismiss(customCompletion: self.completion)
+    @objc public func dismiss() {
+        dismiss(customCompletion: completion)
     }
     
-    func dismiss(customCompletion: (()->Void)? = nil) {
-        UIView.animate(withDuration: presentDismissDuration, animations: {
-            self.alpha = 0
-            self.transform = self.transform.scaledBy(x: self.presentDismissScale, y: self.presentDismissScale)
-        }, completion: { [weak self] finished in
-            self?.removeFromSuperview()
-            customCompletion?()
-        })
+    func dismiss(customCompletion: (()->Void)?) {
+        AlertViewAnimator.dismiss(self, completion: customCompletion)
     }
     
     public override func layoutSubviews() {

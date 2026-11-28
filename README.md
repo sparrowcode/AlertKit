@@ -1,11 +1,20 @@
 # AlertKit
 
-**Popup from Apple Music & Feedback in AppStore**. Contains `Done`, `Heart`, `Error` and other. Supports Dark Mode.
-I tried to recreate Apple's alerts as much as possible. You can find these alerts in the AppStore after feedback and after you add a song to your library in Apple Music.
+Popups from Apple Music and App Store feedback with `Done`, `Error`, `Heart` and spinner icons. One call for iOS, visionOS and macOS. On Mac it shows a system `NSAlert` sheet.
 
-![Alert Kit v5](https://cdn.sparrowcode.io/github/alertkit/v5/preview-v1_2.png)
+![AlertKit](https://cdn.sparrowcode.io/github/alertkit/v5/preview-v1_2.png)
 
-One call for every platform:
+## Installation
+
+In Xcode: File → Add Package Dependencies → paste URL:
+
+```
+https://github.com/sparrowcode/AlertKit
+```
+
+iOS 15+, macOS 12+, visionOS 1+.
+
+## Usage
 
 ```swift
 AlertKitAPI.present(
@@ -15,116 +24,35 @@ AlertKitAPI.present(
 )
 ```
 
-Without `style` the platform default is used: `.iOS17AppleMusic` on iOS and visionOS, `.macOSAlert` on Mac. Available styles:
+### Style
 
 ```swift
-public enum AlertViewStyle {
-
-    case iOS16AppleMusic  // iOS
-    case iOS17AppleMusic  // iOS, visionOS
-    case macOSAlert       // macOS, system NSAlert sheet
-}
+// Default is .iOS17AppleMusic on iOS and visionOS, .macOSAlert on Mac
+AlertKitAPI.present(title: "Added to Library", icon: .done, style: .iOS16AppleMusic)
 ```
 
-### iOS Dev Community
-
-<p float="left">
-    <a href="https://twitter.com/i/communities/1730194338489987403">
-        <img src="https://cdn.sparrowcode.io/github/badges/x-community.png?version=1" height="52">
-    </a>
-    <a href="#apps-using">
-        <img src="https://cdn.sparrowcode.io/github/badges/download-on-the-appstore.png?version=4" height="52">
-    </a>
-</p>
-
-## Navigate
-
-- [Installation](#installation)
-  - [Swift Package Manager](#swift-package-manager)
-- [SwiftUI](#swiftui)
-- [Present & Dismiss](#present--dismiss)
-- [Customisation](#customisation)
-- [Apps Using](#apps-using)
-
-## Installation
-
-Ready to use on iOS 13+, visionOS 1+ and macOS 11+. Working with `UIKit`, `AppKit` and `SwiftUI`.
-
-### Swift Package Manager
-
-In Xcode go to Project -> Your Project Name -> `Package Dependencies` -> Tap _Plus_. Insert url:
-
-```
-https://github.com/sparrowcode/AlertKit
-```
-
-or adding it to the `dependencies` of your `Package.swift`:
+### Customisation
 
 ```swift
-dependencies: [
-    .package(url: "https://github.com/sparrowcode/AlertKit", .upToNextMajor(from: "5.2.0"))
-]
+// iOS and visionOS: change fonts, colors and timing on the view
+let alertView = AlertAppleMusic17View(title: "Added to Library", icon: .done)
+alertView.titleLabel?.font = .systemFont(ofSize: 21)
+alertView.duration = 3
+alertView.present(on: view)
 ```
 
-### Manually
-
-If you prefer not to use any of dependency managers, you can integrate manually. Put `Sources/AlertKit` folder in your Xcode project. Make sure to enable `Copy items if needed` and `Create groups`.
-
-## SwiftUI
-
-You can use basic way via `AlertKitAPI` or call via modifier:
+### SwiftUI
 
 ```swift
-let alertView = AlertAppleMusic17View(title: "Hello", subtitle: nil, icon: .done)
-
 VStack {}
     .alert(isPresent: $alertPresented, view: alertView)
 ```
 
-## Customisation
-
-If you need customisation fonts, icon, colors or any other, make view:
+### Dismiss
 
 ```swift
-let alertView = AlertAppleMusic17View(title: "Added to Library", subtitle: nil, icon: .done)
-
-// change font
-alertView.titleLabel.font = UIFont.systemFont(ofSize: 21)
-// change color
-alertView.titleLabel.textColor = .white
-```
-
-## Present & Dismiss
-
-You can present and dismiss alerts manually via view.
-
-```swift
-let alertView = AlertAppleMusic17View(title: "Added to Library", subtitle: nil, icon: .done)
-
-// present
-alertView.present(on: self)
-// and dismiss
 alertView.dismiss()
-```
 
-For dismiss all alerts that was presented: 
-
-```swift
+// All presented alerts
 AlertKitAPI.dismissAllAlerts()
 ```
-
-## Apps Using
-
-<p float="left">
-    <a href="https://apps.apple.com/app/id1624477055"><img src="https://cdn.sparrowcode.io/github/apps-using/id1624477055.png?v=2" height="65"></a>
-    <a href="https://apps.apple.com/app/id1625641322"><img src="https://cdn.sparrowcode.io/github/apps-using/id1625641322.png?v=2" height="65"></a>
-    <a href="https://apps.apple.com/app/id1625641322"><img src="https://cdn.sparrowcode.io/github/apps-using/id6449774982.png?v=2" height="65"></a>
-    <a href="https://apps.apple.com/app/id875280793"><img src="https://cdn.sparrowcode.io/github/apps-using/id875280793.png?v=2" height="65"></a>
-    <a href="https://apps.apple.com/app/id743843090"><img src="https://cdn.sparrowcode.io/github/apps-using/id743843090.png?v=2" height="65"></a>
-    <a href="https://apps.apple.com/app/id537070378"><img src="https://cdn.sparrowcode.io/github/apps-using/id537070378.png?v=2" height="65"></a>
-    <a href="https://apps.apple.com/app/id1617055933"><img src="https://cdn.sparrowcode.io/github/apps-using/id1617055933.png?v=2" height="65"></a>
-    <a href="https://apps.apple.com/app/id1668579869"><img src="https://cdn.sparrowcode.io/github/apps-using/id1668579869.png?v=1" height="65"></a>
-    <a href="https://apps.apple.com/app/id6451087813"><img src="https://cdn.sparrowcode.io/github/apps-using/id6451087813.png?v=1" height="65"></a>
-</p>
-
-If you use a `AlertKit`, add your app via Pull Request.

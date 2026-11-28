@@ -26,4 +26,4 @@ Here you find all which using in project:
 - // MARK: - Private
 - // MARK: - Internal
 - // MARK: - Models
-- // MARK: - Ovveride
+- // MARK: - Override

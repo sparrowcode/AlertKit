@@ -9,7 +9,7 @@ public enum AlertKitAPI {
     }
     
     /**
-     Call only with this one `completion`. Internal ones is canceled.
+     Call only with this one `completion`. Completions of the dismissed alerts are not called.
      */
     public static func dismissAllAlerts(completion: (() -> Void)? = nil) {
         AlertPresenter.dismissAll(completion: completion)

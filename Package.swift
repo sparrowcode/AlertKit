@@ -1,26 +1,19 @@
-// swift-tools-version:5.9
+// swift-tools-version: 6.0
 
 import PackageDescription
 
 let package = Package(
     name: "AlertKit",
     platforms: [
-        .iOS(.v13),
-        .visionOS(.v1),
-        .macOS(.v11)
+        .iOS(.v15),
+        .macOS(.v12),
+        .visionOS(.v1)
     ],
     products: [
-        .library(
-            name: "AlertKit",
-            targets: ["AlertKit"]
-        )
+        .library(name: "AlertKit", targets: ["AlertKit"])
     ],
-    dependencies: [],
     targets: [
-        .target(
-            name: "AlertKit"
-        )
+        .target(name: "AlertKit")
     ],
-    swiftLanguageVersions: [.v5]
+    swiftLanguageModes: [.v5]
 )
-

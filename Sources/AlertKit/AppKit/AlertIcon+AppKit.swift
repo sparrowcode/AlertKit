@@ -21,7 +21,6 @@ extension AlertIcon {
     
     private static func symbol(_ name: String, color: NSColor) -> NSImage? {
         let image = NSImage(systemSymbolName: name, accessibilityDescription: nil)
-        guard #available(macOS 12, *) else { return image }
         let configuration = NSImage.SymbolConfiguration(pointSize: 48, weight: .regular)
             .applying(.init(hierarchicalColor: color))
         return image?.withSymbolConfiguration(configuration)
