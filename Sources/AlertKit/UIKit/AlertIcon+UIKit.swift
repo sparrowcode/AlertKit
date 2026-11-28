@@ -4,6 +4,7 @@ import UIKit
 
 extension AlertIcon {
     
+    @MainActor
     func createView(lineThick: CGFloat) -> UIView {
         switch self {
         case .done: return AlertIconDoneView(lineThick: lineThick)
@@ -22,6 +23,7 @@ extension AlertIcon {
     }
 }
 
+@MainActor
 public protocol AlertIconAnimatable {
 
     func animate()

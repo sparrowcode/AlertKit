@@ -10,6 +10,7 @@ extension AlertKitAPI {
     }
 }
 
+@MainActor
 enum AlertPresenter {
     
     static var windows: [UIWindow] {

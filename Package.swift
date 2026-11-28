@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.3
 
 import PackageDescription
 
@@ -15,5 +15,5 @@ let package = Package(
     targets: [
         .target(name: "AlertKit")
     ],
-    swiftLanguageModes: [.v5]
+    swiftLanguageModes: [.v6]
 )

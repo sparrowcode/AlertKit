@@ -3,6 +3,7 @@
 import AppKit
 
 /// System `NSAlert` sheet: title, subtitle as informative text, icon and the system OK button.
+@MainActor
 enum AlertPresenter {
     
     private static var presentedAlerts: [(alert: NSAlert, window: NSWindow?)] = []

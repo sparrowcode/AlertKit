@@ -4,6 +4,7 @@ import UIKit
 
 extension AlertHaptic {
     
+    @MainActor
     func impact() {
         #if os(iOS)
         let generator = UINotificationFeedbackGenerator()

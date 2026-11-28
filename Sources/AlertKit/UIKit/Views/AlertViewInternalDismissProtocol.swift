@@ -2,6 +2,7 @@
 
 import UIKit
 
+@MainActor
 protocol AlertViewInternalDismissProtocol {
     
     func dismiss(customCompletion: (()->Void)?)
