@@ -14,4 +14,13 @@ public enum AlertViewStyle {
     /// System `NSAlert` as a sheet on the key window.
     case macOSAlert
     #endif
+    
+    /// Default style of the current platform.
+    public static var native: AlertViewStyle {
+        #if os(macOS)
+        return .macOSAlert
+        #else
+        return .iOS17AppleMusic
+        #endif
+    }
 }

@@ -18,10 +18,7 @@ let package = Package(
     dependencies: [],
     targets: [
         .target(
-            name: "AlertKit",
-            swiftSettings: [
-                .define("ALERTKIT_SPM")
-            ]
+            name: "AlertKit"
         )
     ],
     swiftLanguageVersions: [.v5]

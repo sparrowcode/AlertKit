@@ -1,6 +1,10 @@
 #if canImport(UIKit)
-
 import UIKit
+public typealias AlertImage = UIImage
+#elseif os(macOS)
+import AppKit
+public typealias AlertImage = NSImage
+#endif
 
 public enum AlertIcon: Equatable {
     
@@ -10,26 +14,5 @@ public enum AlertIcon: Equatable {
     case spinnerSmall
     case spinnerLarge
     
-    case custom(_ image: UIImage)
-    
-    func createView(lineThick: CGFloat) -> UIView {
-        switch self {
-        case .done: return AlertIconDoneView(lineThick: lineThick)
-        case .error: return AlertIconErrorView(lineThick: lineThick)
-        case .heart: return AlertIconHeartView()
-        case .spinnerSmall: return AlertSpinnerView(style: .medium)
-        case .spinnerLarge: return AlertSpinnerView(style: .large)
-        case .custom(let image):
-            let imageView = UIImageView(image: image)
-            imageView.contentMode = .scaleAspectFit
-            return imageView
-        }
-    }
+    case custom(_ image: AlertImage)
 }
-
-public protocol AlertIconAnimatable {
-
-    func animate()
-}
-
-#endif

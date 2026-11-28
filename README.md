@@ -5,24 +5,24 @@ I tried to recreate Apple's alerts as much as possible. You can find these alert
 
 ![Alert Kit v5](https://cdn.sparrowcode.io/github/alertkit/v5/preview-v1_2.png)
 
-For UIKit & SwiftUI call this:
+One call for every platform:
 
 ```swift
 AlertKitAPI.present(
     title: "Added to Library",
     icon: .done,
-    style: .iOS17AppleMusic,
     haptic: .success
 )
 ```
 
-Available 2 styles:
+Without `style` the platform default is used: `.iOS17AppleMusic` on iOS and visionOS, `.macOSAlert` on Mac. Available styles:
 
 ```swift
 public enum AlertViewStyle {
 
-    case iOS16AppleMusic
-    case iOS17AppleMusic
+    case iOS16AppleMusic  // iOS
+    case iOS17AppleMusic  // iOS, visionOS
+    case macOSAlert       // macOS, system NSAlert sheet
 }
 ```
 
@@ -41,7 +41,6 @@ public enum AlertViewStyle {
 
 - [Installation](#installation)
   - [Swift Package Manager](#swift-package-manager)
-  - [CocoaPods](#cocoapods)
 - [SwiftUI](#swiftui)
 - [Present & Dismiss](#present--dismiss)
 - [Customisation](#customisation)
@@ -49,7 +48,7 @@ public enum AlertViewStyle {
 
 ## Installation
 
-Ready to use on iOS 13+. Supports iOS and visionOS. Working with `UIKit` and `SwiftUI`.
+Ready to use on iOS 13+, visionOS 1+ and macOS 11+. Working with `UIKit`, `AppKit` and `SwiftUI`.
 
 ### Swift Package Manager
 
@@ -63,23 +62,9 @@ or adding it to the `dependencies` of your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/sparrowcode/AlertKit", .upToNextMajor(from: "5.1.8"))
+    .package(url: "https://github.com/sparrowcode/AlertKit", .upToNextMajor(from: "5.2.0"))
 ]
 ```
-
-### CocoaPods:
-
-This is an outdated way of doing things. I advise you to use [SPM](#swift-package-manager). However, I will continue to support Cocoapods for some time.
-
-<details><summary>Cocoapods Installation</summary>
-
-[CocoaPods](https://cocoapods.org) is a dependency manager. For usage and installation instructions, visit their website. To integrate using CocoaPods, specify it in your `Podfile`:
-
-```ruby
-pod 'SPAlert'
-```
-
-</details>
 
 ### Manually
 

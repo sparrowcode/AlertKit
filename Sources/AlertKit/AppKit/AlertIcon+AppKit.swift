@@ -2,15 +2,7 @@
 
 import AppKit
 
-public enum AlertIcon: Equatable {
-    
-    case done
-    case error
-    case heart
-    case spinnerSmall
-    case spinnerLarge
-    
-    case custom(_ image: NSImage)
+extension AlertIcon {
     
     /// Image for `NSAlert.icon`. Spinners have no image: they go to the accessory view.
     var image: NSImage? {
