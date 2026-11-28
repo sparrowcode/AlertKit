@@ -1,3 +1,5 @@
+#if canImport(UIKit)
+
 import SwiftUI
 
 @available(iOS 13.0, *)
@@ -16,3 +18,5 @@ extension View {
         return self
     }
 }
+
+#endif

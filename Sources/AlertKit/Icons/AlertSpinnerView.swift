@@ -1,3 +1,5 @@
+#if canImport(UIKit)
+
 import UIKit
 
 class AlertSpinnerView: UIView {
@@ -23,3 +25,5 @@ class AlertSpinnerView: UIView {
     }
 
 }
+
+#endif

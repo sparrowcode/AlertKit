@@ -1,3 +1,5 @@
+#if canImport(UIKit)
+
 import UIKit
 
 public class AlertIconDoneView: UIView, AlertIconAnimatable {
@@ -39,3 +41,5 @@ public class AlertIconDoneView: UIView, AlertIconAnimatable {
         animatableLayer.add(animation, forKey: "animation")
     }
 }
+
+#endif

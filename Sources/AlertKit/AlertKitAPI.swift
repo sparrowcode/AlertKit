@@ -1,3 +1,5 @@
+#if canImport(UIKit)
+
 import UIKit
 
 public enum AlertKitAPI {
@@ -56,3 +58,5 @@ public enum AlertKitAPI {
         }
     }
 }
+
+#endif

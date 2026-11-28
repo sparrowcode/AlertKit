@@ -1,3 +1,5 @@
+#if canImport(UIKit)
+
 import UIKit
 
 public class AlertIconErrorView: UIView, AlertIconAnimatable {
@@ -72,3 +74,5 @@ public class AlertIconErrorView: UIView, AlertIconAnimatable {
         animatableLayer.add(animation, forKey: "animation")
     }
 }
+
+#endif

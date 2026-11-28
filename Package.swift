@@ -6,7 +6,8 @@ let package = Package(
     name: "AlertKit",
     platforms: [
         .iOS(.v13),
-        .visionOS(.v1)
+        .visionOS(.v1),
+        .macOS(.v11)
     ],
     products: [
         .library(

@@ -1,3 +1,5 @@
+#if canImport(UIKit)
+
 import UIKit
 
 extension UIFont {
@@ -11,3 +13,5 @@ extension UIFont {
         return metrics.scaledFont(for: font)
     }
 }
+
+#endif

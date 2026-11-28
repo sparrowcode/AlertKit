@@ -1,3 +1,5 @@
+#if canImport(UIKit)
+
 import UIKit
 
 public class AlertIconHeartView: UIView {
@@ -82,3 +84,5 @@ public class AlertIconHeartView: UIView {
     }
 }
 
+
+#endif

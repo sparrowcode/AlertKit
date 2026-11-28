@@ -1,3 +1,5 @@
+#if canImport(UIKit)
+
 import UIKit
 import SwiftUI
 
@@ -291,3 +293,5 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
     }
     #endif
 }
+
+#endif

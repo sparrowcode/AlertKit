@@ -1,3 +1,5 @@
+#if canImport(UIKit)
+
 import UIKit
 
 public enum AlertIcon: Equatable {
@@ -29,3 +31,5 @@ public protocol AlertIconAnimatable {
 
     func animate()
 }
+
+#endif

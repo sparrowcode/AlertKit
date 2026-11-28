@@ -1,3 +1,5 @@
+#if canImport(UIKit)
+
 import UIKit
 
 @available(iOS 13, *)
@@ -317,3 +319,5 @@ public class AlertAppleMusic16View: UIView, AlertViewProtocol {
         private static var defaultHorizontalInset: CGFloat { return 16 }
     }
 }
+
+#endif
