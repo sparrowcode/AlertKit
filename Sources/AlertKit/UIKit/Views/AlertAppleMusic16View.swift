@@ -21,7 +21,7 @@ public class AlertAppleMusic16View: UIView, AlertViewProtocol, AlertViewInternal
     }
     
     private weak var viewForPresent: UIView?
-    private var completion: (()->Void)? = nil
+    private var completion: (() -> Void)? = nil
     
     private lazy var backgroundView: UIVisualEffectView = {
         let view = UIVisualEffectView(effect: UIBlurEffect(style: .systemThickMaterial))
@@ -31,7 +31,7 @@ public class AlertAppleMusic16View: UIView, AlertViewProtocol, AlertViewInternal
     
     public init(title: String? = nil, subtitle: String? = nil, icon: AlertIcon? = nil) {
         
-        if let title = title {
+        if let title {
             let label = UILabel()
             label.font = UIFont.preferredFont(forTextStyle: .title2, weight: .bold)
             label.numberOfLines = 0
@@ -44,7 +44,7 @@ public class AlertAppleMusic16View: UIView, AlertViewProtocol, AlertViewInternal
             self.titleLabel = nil
         }
         
-        if let subtitle = subtitle {
+        if let subtitle {
             let label = UILabel()
             label.font = UIFont.preferredFont(forTextStyle: .body)
             label.numberOfLines = 0
@@ -57,7 +57,7 @@ public class AlertAppleMusic16View: UIView, AlertViewProtocol, AlertViewInternal
             self.subtitleLabel = nil
         }
         
-        if let icon = icon {
+        if let icon {
             let view = icon.createView(lineThick: 9)
             self.iconView = view
         } else {
@@ -82,13 +82,13 @@ public class AlertAppleMusic16View: UIView, AlertViewProtocol, AlertViewInternal
         backgroundColor = .clear
         addSubview(backgroundView)
         
-        if let titleLabel = self.titleLabel {
+        if let titleLabel {
             addSubview(titleLabel)
         }
-        if let subtitleLabel = self.subtitleLabel {
+        if let subtitleLabel {
             addSubview(subtitleLabel)
         }
-        if let iconView = self.iconView {
+        if let iconView {
             addSubview(iconView)
         }
         
@@ -112,7 +112,7 @@ public class AlertAppleMusic16View: UIView, AlertViewProtocol, AlertViewInternal
         fatalError("init(coder:) has not been implemented")
     }
     
-    public func present(on view: UIView, completion: (()->Void)? = nil) {
+    public func present(on view: UIView, completion: (() -> Void)? = nil) {
         self.viewForPresent = view
         self.completion = completion
         view.addSubview(self)
@@ -132,7 +132,7 @@ public class AlertAppleMusic16View: UIView, AlertViewProtocol, AlertViewInternal
         dismiss(customCompletion: completion)
     }
     
-    func dismiss(customCompletion: (()->Void)?) {
+    func dismiss(customCompletion: (() -> Void)?) {
         AlertViewAnimator.dismiss(self, completion: customCompletion)
     }
     
@@ -144,19 +144,19 @@ public class AlertAppleMusic16View: UIView, AlertViewProtocol, AlertViewInternal
         guard self.transform == .identity else { return }
         backgroundView.frame = self.bounds
         
-        if let iconView = self.iconView {
+        if let iconView {
             iconView.frame = .init(origin: .init(x: 0, y: layoutMargins.top), size: layout.iconSize)
             iconView.center.x = bounds.midX
         }
-        if let titleLabel = self.titleLabel {
+        if let titleLabel {
             titleLabel.layoutDynamicHeight(
                 x: layoutMargins.left,
                 y: iconView == nil ? layoutMargins.top : (iconView?.frame.maxY ?? 0) + layout.spaceBetweenIconAndTitle,
                 width: frame.width - layoutMargins.left - layoutMargins.right)
         }
-        if let subtitleLabel = self.subtitleLabel {
+        if let subtitleLabel {
             let yPosition: CGFloat = {
-                if let titleLabel = self.titleLabel {
+                if let titleLabel {
                     return titleLabel.frame.maxY + 4
                 } else {
                     return layoutMargins.top
@@ -271,7 +271,7 @@ public class AlertAppleMusic16View: UIView, AlertViewProtocol, AlertViewInternal
             }
         }
         
-        private static var defaultHorizontalInset: CGFloat { return 16 }
+        private static var defaultHorizontalInset: CGFloat { 16 }
     }
 }
 

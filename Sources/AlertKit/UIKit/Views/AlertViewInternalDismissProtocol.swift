@@ -5,7 +5,7 @@ import UIKit
 @MainActor
 protocol AlertViewInternalDismissProtocol {
     
-    func dismiss(customCompletion: (()->Void)?)
+    func dismiss(customCompletion: (() -> Void)?)
 }
 
 #endif

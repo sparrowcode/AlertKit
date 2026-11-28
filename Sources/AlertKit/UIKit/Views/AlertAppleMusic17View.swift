@@ -26,7 +26,7 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
     }
     
     private weak var viewForPresent: UIView?
-    private var completion: (()->Void)? = nil
+    private var completion: (() -> Void)? = nil
     
     private lazy var backgroundView: UIView = {
         #if os(visionOS)
@@ -44,7 +44,7 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
     
     public init(title: String? = nil, subtitle: String? = nil, icon: AlertIcon? = nil) {
         
-        if let title = title {
+        if let title {
             let label = UILabel()
             label.font = UIFont.preferredFont(forTextStyle: .body, weight: .semibold, addPoints: -2)
             label.numberOfLines = 0
@@ -57,7 +57,7 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
             self.titleLabel = nil
         }
         
-        if let subtitle = subtitle {
+        if let subtitle {
             let label = UILabel()
             label.font = UIFont.preferredFont(forTextStyle: .footnote)
             label.numberOfLines = 0
@@ -70,7 +70,7 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
             self.subtitleLabel = nil
         }
         
-        if let icon = icon {
+        if let icon {
             let view = icon.createView(lineThick: 3)
             self.iconView = view
         } else {
@@ -89,14 +89,14 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
         backgroundColor = .clear
         addSubview(backgroundView)
         
-        if let titleLabel = self.titleLabel {
+        if let titleLabel {
             addSubview(titleLabel)
         }
-        if let subtitleLabel = self.subtitleLabel {
+        if let subtitleLabel {
             addSubview(subtitleLabel)
         }
         
-        if let iconView = self.iconView {
+        if let iconView {
             addSubview(iconView)
         }
         
@@ -124,7 +124,7 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
         fatalError("init(coder:) has not been implemented")
     }
     
-    public func present(on view: UIView, completion: (()->Void)? = nil) {
+    public func present(on view: UIView, completion: (() -> Void)? = nil) {
         self.viewForPresent = view
         self.completion = completion
         view.addSubview(self)
@@ -150,7 +150,7 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
         dismiss(customCompletion: completion)
     }
     
-    func dismiss(customCompletion: (()->Void)?) {
+    func dismiss(customCompletion: (() -> Void)?) {
         AlertViewAnimator.dismiss(self, completion: customCompletion)
     }
     
@@ -168,7 +168,7 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
         let currentNeedWidth = maxX + layoutMargins.right
         
         let maxWidth = {
-            if let viewForPresent = self.viewForPresent {
+            if let viewForPresent {
                 return min(viewForPresent.frame.width * 0.8, 270)
             } else {
                 return 270
@@ -186,10 +186,10 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
         let spaceBetweenLabelAndIcon: CGFloat = 12
         let spaceBetweenTitleAndSubtitle: CGFloat = 4
         
-        if let iconView = self.iconView {
+        if let iconView {
             iconView.frame = .init(x: layoutMargins.left, y: .zero, width: 20, height: 20)
             let xPosition = iconView.frame.maxX + spaceBetweenLabelAndIcon
-            if let maxWidth = maxWidth {
+            if let maxWidth {
                 let labelWidth = maxWidth - xPosition - layoutMargins.right
                 titleLabel?.frame = .init(
                     x: xPosition,
@@ -214,7 +214,7 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
                 subtitleLabel?.frame.origin.y = (titleLabel?.frame.maxY ?? layoutMargins.top) + spaceBetweenTitleAndSubtitle
             }
         } else {
-            if let maxWidth = maxWidth {
+            if let maxWidth {
                 let labelWidth = maxWidth - layoutMargins.left - layoutMargins.right
                 titleLabel?.frame = .init(
                     x: layoutMargins.left,

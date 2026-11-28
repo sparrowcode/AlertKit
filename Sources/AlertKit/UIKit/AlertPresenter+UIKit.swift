@@ -4,7 +4,7 @@ import UIKit
 
 extension AlertKitAPI {
     
-    public static func present(view: AlertViewProtocol, completion: @escaping ()->Void = {}) {
+    public static func present(view: AlertViewProtocol, completion: @escaping () -> Void = {}) {
         guard let window = AlertPresenter.keyWindow else { return }
         view.present(on: window, completion: completion)
     }
