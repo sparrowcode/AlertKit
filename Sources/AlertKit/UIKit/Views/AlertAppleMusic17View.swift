@@ -26,6 +26,17 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
     }
     
     private weak var viewForPresent: UIView?
+    
+    #if !os(visionOS)
+    /// Fills the presenting view and gives its keyboard guide. The guide of `UIWindow` itself is not connected to the keyboard.
+    private let keyboardView: UIView = {
+        let view = UIView()
+        view.isUserInteractionEnabled = false
+        view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        return view
+    }()
+    #endif
+    
     private var completion: (() -> Void)? = nil
     
     private lazy var backgroundView: UIView = {
@@ -129,13 +140,26 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
         self.completion = completion
         view.addSubview(self)
         
-        sizeToFit()
-        center.x = view.frame.midX
+        let size = sizeThatFits(.zero)
+        translatesAutoresizingMaskIntoConstraints = false
         #if os(visionOS)
-        frame.origin.y = view.safeAreaInsets.top + 24
-        #elseif os(iOS)
-        frame.origin.y = view.frame.height - view.safeAreaInsets.bottom - frame.height - 64
+        let verticalConstraint = topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 24)
+        #else
+        // Rests above the bottom safe area, and moves up only when the keyboard needs the space.
+        keyboardView.frame = view.bounds
+        view.insertSubview(keyboardView, belowSubview: self)
+        bottomAnchor.constraint(lessThanOrEqualTo: keyboardView.keyboardLayoutGuide.topAnchor, constant: -16).isActive = true
+        let verticalConstraint = bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -64)
+        verticalConstraint.priority = .defaultHigh
         #endif
+        NSLayoutConstraint.activate([
+            widthAnchor.constraint(equalToConstant: size.width),
+            heightAnchor.constraint(equalToConstant: size.height),
+            centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            verticalConstraint
+        ])
+        // Places the view before the animation, so it doesn't fly in from the corner.
+        view.layoutIfNeeded()
         
         if dismissByTap {
             addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(dismiss as () -> Void)))
@@ -145,6 +169,15 @@ public class AlertAppleMusic17View: UIView, AlertViewProtocol, AlertViewInternal
             self?.dismiss()
         }
     }
+    
+    #if !os(visionOS)
+    public override func didMoveToSuperview() {
+        super.didMoveToSuperview()
+        if superview == nil {
+            keyboardView.removeFromSuperview()
+        }
+    }
+    #endif
     
     @objc public func dismiss() {
         dismiss(customCompletion: completion)
